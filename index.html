@@ -814,130 +814,6 @@
     .head-logo { position: absolute; left: 0; top: 0; width: 6rem; height: auto; padding: 0.5rem; background: #fff; border-radius: var(--rounded); }
     @media (max-width: 900px), (max-height: 600px) { .head-wrap { padding-left: 3.5rem; min-height: 3.25rem; }
       .head-logo { width: 2.75rem; padding: 2px; border-radius: 4px; } }
-
-    /* === Tambahan Gaya Editor KPI & Sinkronisasi Google Sheets === */
-    .kpi-edit-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem;
-    }
-    .btn-sm {
-      padding: 0.4rem 0.7rem;
-      font-size: 0.8125rem;
-      border-radius: 0.5rem;
-    }
-    .btn-danger-outline {
-      background: var(--background);
-      color: var(--error);
-      border: 1px solid #e6b8b5;
-    }
-    .btn-danger-outline:hover {
-      background: var(--error-bg);
-    }
-    .row-actions {
-      display: flex;
-      gap: 0.35rem;
-      white-space: nowrap;
-    }
-    .kpi-modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 10000;
-      background: rgba(22, 38, 29, 0.52);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: var(--space-md);
-    }
-    .kpi-modal-backdrop.open {
-      display: flex;
-    }
-    .kpi-modal-card {
-      width: 100%;
-      max-width: 720px;
-      max-height: 90vh;
-      overflow-y: auto;
-      background: var(--background);
-      border: var(--card-border);
-      border-radius: var(--rounded-lg);
-      box-shadow: 0 20px 48px rgba(22, 38, 29, 0.24);
-      padding: var(--space-lg);
-    }
-    .kpi-modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: var(--space-sm);
-      margin-bottom: var(--space-md);
-      padding-bottom: var(--space-sm);
-      border-bottom: var(--card-border);
-    }
-    .kpi-modal-head h3 {
-      margin: 0;
-      font-family: var(--font-headline);
-      font-size: 1.125rem;
-      color: var(--on-primary-container);
-    }
-    .kpi-form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--space-sm) var(--space-md);
-    }
-    .kpi-form-full {
-      grid-column: 1 / -1;
-    }
-    .kpi-textarea {
-      width: 100%;
-      min-height: 76px;
-      padding: 0.625rem 0.75rem;
-      border: 1px solid var(--outline-variant);
-      border-radius: var(--rounded);
-      background: var(--background);
-      color: var(--on-surface);
-      font-family: inherit;
-      font-size: 0.9375rem;
-      resize: vertical;
-    }
-    .kpi-textarea:focus {
-      outline: 2px solid var(--focus);
-      border-color: var(--focus);
-    }
-    .kpi-modal-foot {
-      display: flex;
-      justify-content: flex-end;
-      gap: var(--space-sm);
-      margin-top: var(--space-md);
-      padding-top: var(--space-sm);
-      border-top: var(--card-border);
-    }
-    .kpi-toast {
-      position: fixed;
-      right: 1.25rem;
-      bottom: 1.25rem;
-      z-index: 10001;
-      max-width: 420px;
-      padding: 0.75rem 1rem;
-      border-radius: var(--rounded);
-      background: var(--on-primary-container);
-      color: var(--on-primary);
-      font-size: 0.875rem;
-      box-shadow: 0 10px 28px rgba(22, 38, 29, 0.22);
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(8px);
-      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
-    }
-    .kpi-toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    .kpi-toast.error {
-      background: var(--error);
-    }
-    @media (max-width: 640px) {
-      .kpi-form-grid { grid-template-columns: 1fr; }
-    }
   </style>
 </head>
 <body class="locked">
@@ -1234,17 +1110,86 @@
       <div id="unit-pills-keperawatan" class="unit-pills"></div><div id="filter-mount-keperawatan"></div><div id="table-mount-keperawatan"></div>
     </section>
     <section id="panel-target" class="tab-panel" role="tabpanel">
-      <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:var(--space-sm);margin-bottom:var(--space-sm);">
-        <div>
-          <h2 class="section-heading" style="margin-bottom:0.25rem;">Target KPI (KPI House)</h2>
-          <p class="section-sub" id="target-kpi-subtitle" style="margin:0;">77 KPI yang kolom targetnya terisi di Lampiran KPI House.</p>
-        </div>
-        <div class="kpi-edit-toolbar">
-          <button type="button" class="btn btn-primary btn-sm" onclick="openTargetEditorModal(-1)">+ Tambah Target KPI</button>
-          <button type="button" class="btn btn-outline btn-sm" onclick="saveCurrentTargetToSheet()">Simpan Target ke Spreadsheet</button>
-        </div>
-      </div>
-      <div id="target-kpi-table-mount" style="overflow-x:auto"></div>
+      <h2 class="section-heading">Target KPI (KPI House)</h2>
+      <p class="section-sub">77 KPI yang kolom targetnya terisi di Lampiran KPI House.</p>
+      <div style="overflow-x:auto"><table class="data-table" style="width:100%"><thead><tr><th>No</th><th>Perspektif</th><th>KPI</th><th>Target</th><th>Satuan</th><th>Jabatan / Unit</th></tr></thead><tbody><tr><td>1</td><td>Financial</td><td>Persentase capaian pendapatan BLU dari pelatihan eksternal berbayar terhadap target</td><td>≥ 100% target anggaran (≥ Rp1,5 miliar/tahun)</td><td>%</td><td>Manajer Unit Fungsional Pendidikan, Pelatihan dan Penelitian</td></tr>
+<tr><td>2</td><td>Financial</td><td>Persentase capaian pendapatan BLU dari pelatihan eksternal berbayar terhadap target</td><td>≥ 100% target anggaran (≥ Rp1,5 miliar/tahun)</td><td>%</td><td>Seksi Pelatihan</td></tr>
+<tr><td>3</td><td>Financial</td><td>Persentase episode pasien pulang tanpa koreksi tarif setelah final billing</td><td>≥98% (usulan)</td><td>%</td><td>Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)</td></tr>
+<tr><td>4</td><td>Financial</td><td>Persentase berkas klaim pending/dikembalikan karena koding atau dokumentasi rekam medis</td><td>Turun bertahap (&lt;5%)</td><td>%</td><td>Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)</td></tr>
+<tr><td>5</td><td>Financial</td><td>Days Receivable Turnover (DRT)</td><td>≤ 40 Hari</td><td>Hari</td><td>Seksi Perbendaharaan dan Mobilisasi Dana</td></tr>
+<tr><td>6</td><td>Financial</td><td>Days Payable Turnover (DPT)</td><td>≤ 60 Hari</td><td>Hari</td><td>Seksi Perbendaharaan dan Mobilisasi Dana</td></tr>
+<tr><td>7</td><td>Financial</td><td>Persentase Gross Margin rumah sakit setiap bulan.</td><td>≥ 25,0%</td><td>%</td><td>Seksi Akuntansi dan Pelaporan Keuangan</td></tr>
+<tr><td>8</td><td>Financial</td><td>Persentase Operating Margin rumah sakit setiap bulan.</td><td>≥ 10,0%</td><td>%</td><td>Seksi Akuntansi dan Pelaporan Keuangan</td></tr>
+<tr><td>9</td><td>Financial</td><td>Days Payable Turnover (DPT)</td><td>≤ 60 Hari</td><td>Hari</td><td>Seksi Akuntansi dan Pelaporan Keuangan</td></tr>
+<tr><td>10</td><td>Financial</td><td>Rasio Beban Belanja Pegawai BLU</td><td>≤ 40%</td><td>%</td><td>Seksi Akuntansi dan Pelaporan Keuangan</td></tr>
+<tr><td>11</td><td>Financial</td><td>Tingkat Utilisasi Alkes Canggih</td><td>≥ 70%</td><td>%</td><td>Seksi Pengelolaan Sarana Prasarana</td></tr>
+<tr><td>12</td><td>Financial</td><td>Efisiensi Penghematan Energi Listrik</td><td>≥ 10%</td><td>%</td><td>Seksi Pengelolaan Sarana Prasarana</td></tr>
+<tr><td>13</td><td>Customer</td><td>Persentase program pelatihan eksternal berbayar yang dikembangkan dan dipasarkan sesuai rencana</td><td>100% (≥ 12–15 paket/tahun)</td><td>%</td><td>Seksi Pelatihan</td></tr>
+<tr><td>14</td><td>Customer</td><td>Persentase pasien rawat jalan yang selesai proses pendaftaran ≤15 menit</td><td>≥80% pasien (usulan)</td><td>%</td><td>Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)</td></tr>
+<tr><td>15</td><td>Customer</td><td>Persentase pasien pulang rawat inap yang menerima informasi tagihan ≤2 jam sejak dinyatakan boleh pulang</td><td>100% (SPM ≤2 jam)</td><td>%</td><td>Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)</td></tr>
+<tr><td>16</td><td>Customer</td><td>Persentase pasien pulang yang perlu kontrol dan sudah memiliki surat/rencana kontrol di sistem sebelum pulang</td><td>100%</td><td>%</td><td>Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)</td></tr>
+<tr><td>17</td><td>Customer</td><td>Persentase permintaan salinan/ringkasan rekam medis dan surat keterangan medis yang selesai ≤3 hari kerja</td><td>≥95% (usulan)</td><td>%</td><td>Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)</td></tr>
+<tr><td>18</td><td>Customer</td><td>Indeks kepuasan pasien terhadap layanan pendaftaran dan administrasi pasien</td><td>≥80%; indeks ≥76,61</td><td>indeks/%</td><td>Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)</td></tr>
+<tr><td>19</td><td>Customer</td><td>Pertumbuhan Kunjungan Non-JKN</td><td>≥ 20%</td><td>%</td><td>Subdirektorat Kerjasama dan Pemasaran</td></tr>
+<tr><td>20</td><td>Customer</td><td>Jumlah Mitra Aktif &amp; Produktif</td><td>≥ 25 Mitra</td><td>Mitra</td><td>Seksi Kerjasama dan Kemitraan</td></tr>
+<tr><td>21</td><td>Internal Business Process (IBP)</td><td>Persentase proses sertifikasi, registrasi, dan penerbitan SKP pelatihan yang diselesaikan lengkap dan sesuai ketentuan</td><td>≥ 95% (usulan)</td><td>%</td><td>Seksi Pelatihan</td></tr>
+<tr><td>22</td><td>Internal Business Process (IBP)</td><td>Persentase realisasi kegiatan pelatihan berdasarkan perjanjian kerja sama dengan institusi lain</td><td>≥ 90% (usulan)</td><td>%</td><td>Seksi Pelatihan</td></tr>
+<tr><td>23</td><td>Internal Business Process (IBP)</td><td>Persentase kebutuhan tenaga pelatih, fasilitator, dan pengendali pelatihan yang terpenuhi</td><td>100% (usulan)</td><td>%</td><td>Seksi Pelatihan</td></tr>
+<tr><td>24</td><td>Internal Business Process (IBP)</td><td>Persentase pelatihan metode simulasi yang dikoordinasikan sesuai pembagian peran</td><td>≥ 90% (usulan)</td><td>%</td><td>Seksi Pelatihan</td></tr>
+<tr><td>25</td><td>Internal Business Process (IBP)</td><td>Persentase dokumen IKU, indikator mutu, dan risk register bidang pelatihan yang disusun/diperbarui tepat waktu</td><td>100% (usulan)</td><td>%</td><td>Seksi Pelatihan</td></tr>
+<tr><td>26</td><td>Internal Business Process (IBP)</td><td>Persentase laporan pemantauan dan evaluasi penyelenggaraan pelatihan yang disampaikan tepat waktu</td><td>100% (usulan)</td><td>%</td><td>Seksi Pelatihan</td></tr>
+<tr><td>27</td><td>Internal Business Process (IBP)</td><td>Persentase tugas tambahan yang diselesaikan sesuai arahan dan batas waktu</td><td>100% (usulan)</td><td>%</td><td>Seksi Pelatihan</td></tr>
+<tr><td>28</td><td>Internal Business Process (IBP)</td><td>Persentase dokumen perencanaan, tata kelola, kinerja, mutu, dan risiko yang disusun atau diperbarui tepat waktu</td><td>100%</td><td>%</td><td>Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)</td></tr>
+<tr><td>29</td><td>Internal Business Process (IBP)</td><td>Persentase pemenuhan rencana pengelolaan sumber daya dan pembinaan pegawai</td><td>100%</td><td>%</td><td>Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)</td></tr>
+<tr><td>30</td><td>Internal Business Process (IBP)</td><td>Persentase pos layanan admisi/PAPP yang terisi sesuai pola dinas tanpa rangkap tidak terencana</td><td>≥95% (masa transisi); 100%</td><td>%</td><td>Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)</td></tr>
+<tr><td>31</td><td>Internal Business Process (IBP)</td><td>Persentase data registrasi pasien yang valid dan sesuai standar identitas serta penomoran rekam medis</td><td>100%</td><td>%</td><td>Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)</td></tr>
+<tr><td>32</td><td>Internal Business Process (IBP)</td><td>Persentase kunjungan pasien dengan NIK tervalidasi Dukcapil / terhubung identitas SATUSEHAT</td><td>100% (masa transisi ≥98%)</td><td>%</td><td>Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)</td></tr>
+<tr><td>33</td><td>Internal Business Process (IBP)</td><td>Angka duplikasi nomor rekam medis</td><td>≤1%</td><td>%</td><td>Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)</td></tr>
+<tr><td>34</td><td>Internal Business Process (IBP)</td><td>Persentase label/gelang identitas pasien baru yang sesuai data registrasi</td><td>100%</td><td>%</td><td>Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)</td></tr>
+<tr><td>35</td><td>Internal Business Process (IBP)</td><td>Persentase SEP/penjaminan yang terbit benar tanpa koreksi</td><td>≥98% (usulan)</td><td>%</td><td>Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)</td></tr>
+<tr><td>36</td><td>Internal Business Process (IBP)</td><td>Persentase rekam medis yang lengkap, terautentikasi, dan selesai diisi sesuai batas waktu</td><td>100%</td><td>%</td><td>Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)</td></tr>
+<tr><td>37</td><td>Internal Business Process (IBP)</td><td>Kelengkapan pengisian rekam medis 1×24 jam setelah selesai pelayanan</td><td>100% (SPM)</td><td>%</td><td>Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)</td></tr>
+<tr><td>38</td><td>Internal Business Process (IBP)</td><td>Kelengkapan informed consent setelah mendapatkan informasi yang jelas</td><td>100% (SPM)</td><td>%</td><td>Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)</td></tr>
+<tr><td>39</td><td>Internal Business Process (IBP)</td><td>Persentase resume medis pasien pulang yang lengkap dan ber-TTE ≤1×24 jam setelah pasien pulang</td><td>100% (masa transisi ≥95%)</td><td>%</td><td>Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)</td></tr>
+<tr><td>40</td><td>Internal Business Process (IBP)</td><td>Angka rekam medis pasien pulang yang belum lengkap &gt;7 hari</td><td>≤5% (usulan)</td><td>%</td><td>Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)</td></tr>
+<tr><td>41</td><td>Internal Business Process (IBP)</td><td>Ketepatan waktu dan akurasi sensus harian rawat inap</td><td>100%</td><td>%</td><td>Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)</td></tr>
+<tr><td>42</td><td>Internal Business Process (IBP)</td><td>Ketepatan input data visite DPJP</td><td>100%</td><td>%</td><td>Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)</td></tr>
+<tr><td>43</td><td>Internal Business Process (IBP)</td><td>Persentase laporan statistik dan pelaporan wajib (RL/SIRS, indikator pelayanan) yang terkirim tepat waktu dan tervalidasi</td><td>100%</td><td>%</td><td>Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)</td></tr>
+<tr><td>44</td><td>Internal Business Process (IBP)</td><td>Persentase akurasi pengodean diagnosis dan tindakan berdasarkan hasil audit</td><td>≥95%</td><td>%</td><td>Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)</td></tr>
+<tr><td>45</td><td>Internal Business Process (IBP)</td><td>Persentase kunjungan rawat jalan yang selesai dikoding ≤1×24 jam hari kerja setelah pelayanan selesai</td><td>≥95% (usulan)</td><td>%</td><td>Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)</td></tr>
+<tr><td>46</td><td>Internal Business Process (IBP)</td><td>Persentase berkas koding yang direkonsiliasi dan disepakati bersama Instalasi Casemix sesuai tenggat</td><td>100%</td><td>%</td><td>Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)</td></tr>
+<tr><td>47</td><td>Internal Business Process (IBP)</td><td>Persentase permintaan akses/pelepasan informasi kesehatan yang diproses sesuai kewenangan dan prosedur</td><td>100%</td><td>%</td><td>Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)</td></tr>
+<tr><td>48</td><td>Internal Business Process (IBP)</td><td>Persentase insiden kerahasiaan/akses data rekam medis yang ditindaklanjuti sesuai ketentuan, termasuk pemberitahuan ≤3×24 jam</td><td>100%; audit log 12x/thn</td><td>%</td><td>Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)</td></tr>
+<tr><td>49</td><td>Internal Business Process (IBP)</td><td>Persentase akun SIMRS Khanza yang sesuai dengan status kepegawaian dan tugas penggunanya</td><td>100% (tiap triwulan)</td><td>%</td><td>Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)</td></tr>
+<tr><td>50</td><td>Internal Business Process (IBP)</td><td>Persentase kebutuhan data/proses bisnis dan tindak lanjut integrasi sistem yang diselesaikan sesuai rencana</td><td>100%</td><td>%</td><td>Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)</td></tr>
+<tr><td>51</td><td>Internal Business Process (IBP)</td><td>Persentase kunjungan dengan data RME valid yang terkirim ke SATUSEHAT ≤1×24 jam</td><td>100% (transisi ≥95%)</td><td>%</td><td>Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)</td></tr>
+<tr><td>52</td><td>Internal Business Process (IBP)</td><td>Waktu penyediaan rekam medis untuk pelayanan: rawat jalan ≤10 menit, rawat inap ≤15 menit</td><td>100% (SPM)</td><td>%</td><td>Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)</td></tr>
+<tr><td>53</td><td>Internal Business Process (IBP)</td><td>Persentase tindak lanjut mutu, risiko, dan akreditasi serta laporan indikator yang diselesaikan sesuai jadwal</td><td>100%</td><td>%</td><td>Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)</td></tr>
+<tr><td>54</td><td>Internal Business Process (IBP)</td><td>Persentase elemen penilaian Bab MRMIK yang terpenuhi pada telusur/self-assessment</td><td>100%</td><td>%</td><td>Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)</td></tr>
+<tr><td>55</td><td>Internal Business Process (IBP)</td><td>Persentase keluhan, rekomendasi komite, dan temuan audit yang ditindaklanjuti tepat waktu</td><td>100% (Kontrak Kinerja)</td><td>%</td><td>Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)</td></tr>
+<tr><td>56</td><td>Internal Business Process (IBP)</td><td>Persentase tugas khusus dari Direktur yang diselesaikan sesuai tenggat</td><td>100%</td><td>%</td><td>Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)</td></tr>
+<tr><td>57</td><td>Internal Business Process (IBP)</td><td>Persentase Ketepatan waktu perbaikan klaim</td><td>3 x 24 jam kerja</td><td>%</td><td>Seksi Penjaminan Asuransi dan Hubungan Korporasi</td></tr>
+<tr><td>58</td><td>Internal Business Process (IBP)</td><td>Persentase Ketepatan Waktu Penyampaian LPJ Uang Persediaan</td><td>100%</td><td>%</td><td>Seksi Akuntansi dan Pelaporan Keuangan</td></tr>
+<tr><td>59</td><td>Internal Business Process (IBP)</td><td>Persentase Ketepatan Waktu Pelaporan Pajak</td><td>100%</td><td>%</td><td>Seksi Akuntansi dan Pelaporan Keuangan</td></tr>
+<tr><td>60</td><td>Learning &amp; Growth (LG)</td><td>Ketepatan waktu penetapan program dan kalender pelatihan tahunan berbasis analisis kebutuhan pelatihan</td><td>100% (usulan)</td><td>%</td><td>Manajer Unit Fungsional Pendidikan, Pelatihan dan Penelitian</td></tr>
+<tr><td>61</td><td>Learning &amp; Growth (LG)</td><td>Persentase realisasi program pelatihan dan pengembangan profesional berkelanjutan terhadap kalender pelatihan</td><td>≥ 90% (usulan)</td><td>%</td><td>Manajer Unit Fungsional Pendidikan, Pelatihan dan Penelitian</td></tr>
+<tr><td>62</td><td>Learning &amp; Growth (LG)</td><td>Persentase pelatihan yang memenuhi standar penyelenggaraan pelatihan</td><td>≥ 90% (usulan)</td><td>%</td><td>Manajer Unit Fungsional Pendidikan, Pelatihan dan Penelitian</td></tr>
+<tr><td>63</td><td>Learning &amp; Growth (LG)</td><td>Status akreditasi rumah sakit sebagai institusi penyelenggara pelatihan bidang kesehatan</td><td>Terakreditasi A / Paripurna</td><td>%</td><td>Manajer Unit Fungsional Pendidikan, Pelatihan dan Penelitian</td></tr>
+<tr><td>64</td><td>Learning &amp; Growth (LG)</td><td>Persentase pegawai yang telah mengikuti pelatihan wajib sesuai standar akreditasi rumah sakit</td><td>100% (usulan)</td><td>%</td><td>Manajer Unit Fungsional Pendidikan, Pelatihan dan Penelitian</td></tr>
+<tr><td>65</td><td>Learning &amp; Growth (LG)</td><td>Persentase alumni pelatihan yang menerapkan hasil pelatihan di unit kerja (Kirkpatrick level 3)</td><td>≥ 85%</td><td>%</td><td>Manajer Unit Fungsional Pendidikan, Pelatihan dan Penelitian</td></tr>
+<tr><td>66</td><td>Learning &amp; Growth (LG)</td><td>Persentase unit kerja yang telah menyelesaikan analisis kebutuhan pelatihan (TNA)</td><td>100% (usulan)</td><td>%</td><td>Seksi Pelatihan</td></tr>
+<tr><td>67</td><td>Learning &amp; Growth (LG)</td><td>Ketepatan waktu penetapan program dan kalender pelatihan tahunan</td><td>100% (usulan)</td><td>%</td><td>Seksi Pelatihan</td></tr>
+<tr><td>68</td><td>Learning &amp; Growth (LG)</td><td>Persentase realisasi program pelatihan dan pengembangan kompetensi berkelanjutan terhadap kalender pelatihan</td><td>≥ 90% (usulan)</td><td>%</td><td>Seksi Pelatihan</td></tr>
+<tr><td>69</td><td>Learning &amp; Growth (LG)</td><td>Persentase pemenuhan standar akreditasi institusi penyelenggara pelatihan bidang kesehatan</td><td>100% (usulan)</td><td>%</td><td>Seksi Pelatihan</td></tr>
+<tr><td>70</td><td>Learning &amp; Growth (LG)</td><td>Persentase pelatihan yang diselenggarakan dengan status terakreditasi</td><td>≥ 90% (usulan)</td><td>%</td><td>Seksi Pelatihan</td></tr>
+<tr><td>71</td><td>Learning &amp; Growth (LG)</td><td>Jumlah usulan pendaftaran kekayaan intelektual atas kurikulum, modul, dan bahan ajar pelatihan</td><td>Min. 1 usulan/tahun</td><td>Jumlah</td><td>Seksi Pelatihan</td></tr>
+<tr><td>72</td><td>Learning &amp; Growth (LG)</td><td>Persentase pegawai yang telah mengikuti pelatihan wajib sesuai standar akreditasi rumah sakit</td><td>100% (usulan)</td><td>%</td><td>Seksi Pelatihan</td></tr>
+<tr><td>73</td><td>Learning &amp; Growth (LG)</td><td>Persentase alumni pelatihan yang kinerjanya dinilai memuaskan oleh atasan langsung atau rekan kerja setelah pelatihan</td><td>≥ 85% (usulan)</td><td>%</td><td>Seksi Pelatihan</td></tr>
+<tr><td>74</td><td>Learning &amp; Growth (LG)</td><td>Persentase program pengembangan kompetensi, pendidikan, penelitian, dan inovasi yang terlaksana sesuai rencana</td><td>100%</td><td>%</td><td>Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)</td></tr>
+<tr><td>75</td><td>Learning &amp; Growth (LG)</td><td>Persentase pegawai Instalasi RMIK (PMIK, koder, PAPP) yang mencapai ≥40 jam pelatihan dalam setahun</td><td>≥60% (Kontrak Kinerja)</td><td>%</td><td>Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)</td></tr>
+<tr><td>76</td><td>Learning &amp; Growth (LG)</td><td>Persentase koder yang lulus uji kompetensi koding iDRG (ICD-10-IM dan ICD-9-CM-IM)</td><td>100% sebelum iDRG penuh</td><td>%</td><td>Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)</td></tr>
+<tr><td>77</td><td>Learning &amp; Growth (LG)</td><td>Persentase staf baru/magang yang menyelesaikan orientasi dan pendampingan sesuai program</td><td>100%</td><td>%</td><td>Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)</td></tr>
+</tbody></table></div>
     </section>
     <section id="panel-opkeu" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-opkeu">
       <h2 class="section-heading">Direktorat Operasional dan Keuangan</h2>
@@ -1658,15 +1603,8 @@ function renderUnitTableOnly(tabId) {
   }
 
   let headerHtml = `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--space-sm);margin-bottom:var(--space-sm);">
-    <div style="display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-sm);">
-      <h3 class="panel-title" style="margin:0;">${escHtml(unit.name)}</h3>
-      <span class="chip">${matched.length} dari ${unit.rows.length} KPI ditampilkan</span>
-    </div>
-    <div class="kpi-edit-toolbar">
-      <button type="button" class="btn btn-primary btn-sm" onclick="openKpiEditorModal('${unit.id}', -1)">+ Tambah KPI</button>
-      <button type="button" class="btn btn-outline btn-sm" onclick="saveUnitToSheet('${unit.id}')">Simpan Unit ke Spreadsheet</button>
-      <button type="button" class="btn btn-outline btn-sm" onclick="initAllSheetsOnSpreadsheet()">Buat Semua Sheet Unit</button>
-    </div>
+    <h3 class="panel-title" style="margin:0;">${escHtml(unit.name)}</h3>
+    <span class="chip">${matched.length} dari ${unit.rows.length} KPI ditampilkan</span>
   </div>`;
 
   if (matched.length === 0) {
@@ -1677,7 +1615,6 @@ function renderUnitTableOnly(tabId) {
   let rowsHtml = ``;
   for (let i = 0; i < matched.length; i++) {
     const r = matched[i];
-    const origIdx = unit.rows.indexOf(r);
     rowsHtml += `<tr>
       <td class="col-num">${escHtml(r[0])}</td>
       <td><span class="chip" data-bsc="${escHtml(r[1])}">${escHtml(expandBsc(r[1]))}</span></td>
@@ -1690,12 +1627,6 @@ function renderUnitTableOnly(tabId) {
       <td>${escHtml(r[6])}</td>
       <td><span class="chip" data-pol="${escHtml(r[7])}">${escHtml(r[7])}</span></td>
       <td>${highlightText(r[8], q)}</td>
-      <td>
-        <div class="row-actions">
-          <button type="button" class="btn btn-outline btn-sm" onclick="openKpiEditorModal('${unit.id}', ${origIdx})">Edit</button>
-          <button type="button" class="btn btn-danger-outline btn-sm" onclick="deleteKpiRow('${unit.id}', ${origIdx})">Hapus</button>
-        </div>
-      </td>
     </tr>`;
   }
 
@@ -1711,7 +1642,6 @@ function renderUnitTableOnly(tabId) {
           <th>Unit</th>
           <th>Polaritas</th>
           <th>Sumber</th>
-          <th>Aksi</th>
         </tr>
       </thead>
       <tbody>${rowsHtml}</tbody>
@@ -1873,8 +1803,8 @@ function updateCountsAndCharts() {
         ],
         datasets: [
           {
-            label: `Jumlah KPI pada Lampiran (` + total + `)`,
-            data: [countsByTab.yanmed, countsByTab.sdm, countsByTab.dewas + countsByTab.komite, countsByTab.opkeu, countsByTab.keperawatan],
+            label: `Jumlah KPI pada Lampiran (1212)`,
+            data: [333, 236, 220, 237, 186],
             backgroundColor: `#1f7a4c`,
             borderRadius: 4
           }
@@ -1926,497 +1856,37 @@ document.addEventListener(`DOMContentLoaded`, function () {
   if (typeof lucide !== `undefined`) lucide.createIcons();
   renderLandasan();
   renderStructure();
-  renderTargetKpiTable();
   updateCountsAndCharts();
   updateSearchStatusBanner();
 });
 </script>
-
-<!-- Modal Editor KPI Unit -->
-<div id="kpi-editor-modal" class="kpi-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="kpi-modal-title">
-  <div class="kpi-modal-card">
-    <div class="kpi-modal-head">
-      <h3 id="kpi-modal-title">Edit Indikator KPI</h3>
-      <button type="button" class="btn btn-outline btn-sm" onclick="closeKpiEditorModal()">Tutup</button>
-    </div>
-    <form id="kpi-editor-form" onsubmit="submitKpiEditorForm(event)">
-      <input type="hidden" id="edit-unit-id">
-      <input type="hidden" id="edit-row-index">
-      <div class="kpi-form-grid">
-        <div>
-          <label class="field-label" for="edit-no">No</label>
-          <input type="text" id="edit-no" class="text-input" required>
-        </div>
-        <div>
-          <label class="field-label" for="edit-bsc">Perspektif BSC</label>
-          <select id="edit-bsc" class="select-input" required>
-            <option value="Financial">Financial</option>
-            <option value="Customer">Customer</option>
-            <option value="IBP">Internal Business Process (IBP)</option>
-            <option value="LG">Learning &amp; Growth (LG)</option>
-          </select>
-        </div>
-        <div class="kpi-form-full">
-          <label class="field-label" for="edit-fungsi">Fungsi</label>
-          <textarea id="edit-fungsi" class="kpi-textarea" required></textarea>
-        </div>
-        <div class="kpi-form-full">
-          <label class="field-label" for="edit-so">Strategic Objectives</label>
-          <textarea id="edit-so" class="kpi-textarea" required></textarea>
-        </div>
-        <div class="kpi-form-full">
-          <label class="field-label" for="edit-kpi">KPI</label>
-          <textarea id="edit-kpi" class="kpi-textarea" required></textarea>
-        </div>
-        <div class="kpi-form-full">
-          <label class="field-label" for="edit-formulasi">Formulasi</label>
-          <textarea id="edit-formulasi" class="kpi-textarea"></textarea>
-        </div>
-        <div>
-          <label class="field-label" for="edit-unit-satuan">Unit / Satuan</label>
-          <input type="text" id="edit-unit-satuan" class="text-input">
-        </div>
-        <div>
-          <label class="field-label" for="edit-polaritas">Polaritas</label>
-          <select id="edit-polaritas" class="select-input">
-            <option value="Positif">Positif</option>
-            <option value="Negatif">Negatif</option>
-          </select>
-        </div>
-        <div class="kpi-form-full">
-          <label class="field-label" for="edit-sumber">Sumber</label>
-          <input type="text" id="edit-sumber" class="text-input">
-        </div>
-      </div>
-      <div class="kpi-modal-foot">
-        <button type="button" class="btn btn-outline" onclick="closeKpiEditorModal()">Batal</button>
-        <button type="submit" class="btn btn-primary" id="kpi-editor-submit-btn">Simpan ke Spreadsheet</button>
-      </div>
-    </form>
-  </div>
-</div>
-
-<!-- Modal Editor Target KPI -->
-<div id="target-editor-modal" class="kpi-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="target-modal-title">
-  <div class="kpi-modal-card">
-    <div class="kpi-modal-head">
-      <h3 id="target-modal-title">Edit Target KPI</h3>
-      <button type="button" class="btn btn-outline btn-sm" onclick="closeTargetEditorModal()">Tutup</button>
-    </div>
-    <form id="target-editor-form" onsubmit="submitTargetEditorForm(event)">
-      <input type="hidden" id="edit-target-index">
-      <div class="kpi-form-grid">
-        <div>
-          <label class="field-label" for="edit-target-no">No</label>
-          <input type="text" id="edit-target-no" class="text-input" required>
-        </div>
-        <div>
-          <label class="field-label" for="edit-target-perspektif">Perspektif</label>
-          <select id="edit-target-perspektif" class="select-input" required>
-            <option value="Financial">Financial</option>
-            <option value="Customer">Customer</option>
-            <option value="Internal Business Process (IBP)">Internal Business Process (IBP)</option>
-            <option value="Learning & Growth (LG)">Learning &amp; Growth (LG)</option>
-          </select>
-        </div>
-        <div class="kpi-form-full">
-          <label class="field-label" for="edit-target-kpi">KPI</label>
-          <textarea id="edit-target-kpi" class="kpi-textarea" required></textarea>
-        </div>
-        <div>
-          <label class="field-label" for="edit-target-nilai">Target</label>
-          <input type="text" id="edit-target-nilai" class="text-input" required>
-        </div>
-        <div>
-          <label class="field-label" for="edit-target-satuan">Satuan</label>
-          <input type="text" id="edit-target-satuan" class="text-input">
-        </div>
-        <div class="kpi-form-full">
-          <label class="field-label" for="edit-target-unit">Jabatan / Unit</label>
-          <input type="text" id="edit-target-unit" class="text-input" required>
-        </div>
-      </div>
-      <div class="kpi-modal-foot">
-        <button type="button" class="btn btn-outline" onclick="closeTargetEditorModal()">Batal</button>
-        <button type="submit" class="btn btn-primary" id="target-editor-submit-btn">Simpan ke Spreadsheet</button>
-      </div>
-    </form>
-  </div>
-</div>
-
-<div id="kpi-toast" class="kpi-toast" role="status" aria-live="polite"></div>
-
 <script>
-const TARGET_KPI_ROWS = [["1", "Financial", "Persentase capaian pendapatan BLU dari pelatihan eksternal berbayar terhadap target", "≥ 100% target anggaran (≥ Rp1,5 miliar/tahun)", "%", "Manajer Unit Fungsional Pendidikan, Pelatihan dan Penelitian"], ["2", "Financial", "Persentase capaian pendapatan BLU dari pelatihan eksternal berbayar terhadap target", "≥ 100% target anggaran (≥ Rp1,5 miliar/tahun)", "%", "Seksi Pelatihan"], ["3", "Financial", "Persentase episode pasien pulang tanpa koreksi tarif setelah final billing", "≥98% (usulan)", "%", "Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)"], ["4", "Financial", "Persentase berkas klaim pending/dikembalikan karena koding atau dokumentasi rekam medis", "Turun bertahap (<5%)", "%", "Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)"], ["5", "Financial", "Days Receivable Turnover (DRT)", "≤ 40 Hari", "Hari", "Seksi Perbendaharaan dan Mobilisasi Dana"], ["6", "Financial", "Days Payable Turnover (DPT)", "≤ 60 Hari", "Hari", "Seksi Perbendaharaan dan Mobilisasi Dana"], ["7", "Financial", "Persentase Gross Margin rumah sakit setiap bulan.", "≥ 25,0%", "%", "Seksi Akuntansi dan Pelaporan Keuangan"], ["8", "Financial", "Persentase Operating Margin rumah sakit setiap bulan.", "≥ 10,0%", "%", "Seksi Akuntansi dan Pelaporan Keuangan"], ["9", "Financial", "Days Payable Turnover (DPT)", "≤ 60 Hari", "Hari", "Seksi Akuntansi dan Pelaporan Keuangan"], ["10", "Financial", "Rasio Beban Belanja Pegawai BLU", "≤ 40%", "%", "Seksi Akuntansi dan Pelaporan Keuangan"], ["11", "Financial", "Tingkat Utilisasi Alkes Canggih", "≥ 70%", "%", "Seksi Pengelolaan Sarana Prasarana"], ["12", "Financial", "Efisiensi Penghematan Energi Listrik", "≥ 10%", "%", "Seksi Pengelolaan Sarana Prasarana"], ["13", "Customer", "Persentase program pelatihan eksternal berbayar yang dikembangkan dan dipasarkan sesuai rencana", "100% (≥ 12–15 paket/tahun)", "%", "Seksi Pelatihan"], ["14", "Customer", "Persentase pasien rawat jalan yang selesai proses pendaftaran ≤15 menit", "≥80% pasien (usulan)", "%", "Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)"], ["15", "Customer", "Persentase pasien pulang rawat inap yang menerima informasi tagihan ≤2 jam sejak dinyatakan boleh pulang", "100% (SPM ≤2 jam)", "%", "Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)"], ["16", "Customer", "Persentase pasien pulang yang perlu kontrol dan sudah memiliki surat/rencana kontrol di sistem sebelum pulang", "100%", "%", "Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)"], ["17", "Customer", "Persentase permintaan salinan/ringkasan rekam medis dan surat keterangan medis yang selesai ≤3 hari kerja", "≥95% (usulan)", "%", "Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)"], ["18", "Customer", "Indeks kepuasan pasien terhadap layanan pendaftaran dan administrasi pasien", "≥80%; indeks ≥76,61", "indeks/%", "Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)"], ["19", "Customer", "Pertumbuhan Kunjungan Non-JKN", "≥ 20%", "%", "Subdirektorat Kerjasama dan Pemasaran"], ["20", "Customer", "Jumlah Mitra Aktif & Produktif", "≥ 25 Mitra", "Mitra", "Seksi Kerjasama dan Kemitraan"], ["21", "Internal Business Process (IBP)", "Persentase proses sertifikasi, registrasi, dan penerbitan SKP pelatihan yang diselesaikan lengkap dan sesuai ketentuan", "≥ 95% (usulan)", "%", "Seksi Pelatihan"], ["22", "Internal Business Process (IBP)", "Persentase realisasi kegiatan pelatihan berdasarkan perjanjian kerja sama dengan institusi lain", "≥ 90% (usulan)", "%", "Seksi Pelatihan"], ["23", "Internal Business Process (IBP)", "Persentase kebutuhan tenaga pelatih, fasilitator, dan pengendali pelatihan yang terpenuhi", "100% (usulan)", "%", "Seksi Pelatihan"], ["24", "Internal Business Process (IBP)", "Persentase pelatihan metode simulasi yang dikoordinasikan sesuai pembagian peran", "≥ 90% (usulan)", "%", "Seksi Pelatihan"], ["25", "Internal Business Process (IBP)", "Persentase dokumen IKU, indikator mutu, dan risk register bidang pelatihan yang disusun/diperbarui tepat waktu", "100% (usulan)", "%", "Seksi Pelatihan"], ["26", "Internal Business Process (IBP)", "Persentase laporan pemantauan dan evaluasi penyelenggaraan pelatihan yang disampaikan tepat waktu", "100% (usulan)", "%", "Seksi Pelatihan"], ["27", "Internal Business Process (IBP)", "Persentase tugas tambahan yang diselesaikan sesuai arahan dan batas waktu", "100% (usulan)", "%", "Seksi Pelatihan"], ["28", "Internal Business Process (IBP)", "Persentase dokumen perencanaan, tata kelola, kinerja, mutu, dan risiko yang disusun atau diperbarui tepat waktu", "100%", "%", "Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)"], ["29", "Internal Business Process (IBP)", "Persentase pemenuhan rencana pengelolaan sumber daya dan pembinaan pegawai", "100%", "%", "Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)"], ["30", "Internal Business Process (IBP)", "Persentase pos layanan admisi/PAPP yang terisi sesuai pola dinas tanpa rangkap tidak terencana", "≥95% (masa transisi); 100%", "%", "Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)"], ["31", "Internal Business Process (IBP)", "Persentase data registrasi pasien yang valid dan sesuai standar identitas serta penomoran rekam medis", "100%", "%", "Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)"], ["32", "Internal Business Process (IBP)", "Persentase kunjungan pasien dengan NIK tervalidasi Dukcapil / terhubung identitas SATUSEHAT", "100% (masa transisi ≥98%)", "%", "Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)"], ["33", "Internal Business Process (IBP)", "Angka duplikasi nomor rekam medis", "≤1%", "%", "Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)"], ["34", "Internal Business Process (IBP)", "Persentase label/gelang identitas pasien baru yang sesuai data registrasi", "100%", "%", "Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)"], ["35", "Internal Business Process (IBP)", "Persentase SEP/penjaminan yang terbit benar tanpa koreksi", "≥98% (usulan)", "%", "Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)"], ["36", "Internal Business Process (IBP)", "Persentase rekam medis yang lengkap, terautentikasi, dan selesai diisi sesuai batas waktu", "100%", "%", "Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)"], ["37", "Internal Business Process (IBP)", "Kelengkapan pengisian rekam medis 1×24 jam setelah selesai pelayanan", "100% (SPM)", "%", "Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)"], ["38", "Internal Business Process (IBP)", "Kelengkapan informed consent setelah mendapatkan informasi yang jelas", "100% (SPM)", "%", "Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)"], ["39", "Internal Business Process (IBP)", "Persentase resume medis pasien pulang yang lengkap dan ber-TTE ≤1×24 jam setelah pasien pulang", "100% (masa transisi ≥95%)", "%", "Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)"], ["40", "Internal Business Process (IBP)", "Angka rekam medis pasien pulang yang belum lengkap >7 hari", "≤5% (usulan)", "%", "Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)"], ["41", "Internal Business Process (IBP)", "Ketepatan waktu dan akurasi sensus harian rawat inap", "100%", "%", "Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)"], ["42", "Internal Business Process (IBP)", "Ketepatan input data visite DPJP", "100%", "%", "Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)"], ["43", "Internal Business Process (IBP)", "Persentase laporan statistik dan pelaporan wajib (RL/SIRS, indikator pelayanan) yang terkirim tepat waktu dan tervalidasi", "100%", "%", "Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)"], ["44", "Internal Business Process (IBP)", "Persentase akurasi pengodean diagnosis dan tindakan berdasarkan hasil audit", "≥95%", "%", "Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)"], ["45", "Internal Business Process (IBP)", "Persentase kunjungan rawat jalan yang selesai dikoding ≤1×24 jam hari kerja setelah pelayanan selesai", "≥95% (usulan)", "%", "Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)"], ["46", "Internal Business Process (IBP)", "Persentase berkas koding yang direkonsiliasi dan disepakati bersama Instalasi Casemix sesuai tenggat", "100%", "%", "Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)"], ["47", "Internal Business Process (IBP)", "Persentase permintaan akses/pelepasan informasi kesehatan yang diproses sesuai kewenangan dan prosedur", "100%", "%", "Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)"], ["48", "Internal Business Process (IBP)", "Persentase insiden kerahasiaan/akses data rekam medis yang ditindaklanjuti sesuai ketentuan, termasuk pemberitahuan ≤3×24 jam", "100%; audit log 12x/thn", "%", "Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)"], ["49", "Internal Business Process (IBP)", "Persentase akun SIMRS Khanza yang sesuai dengan status kepegawaian dan tugas penggunanya", "100% (tiap triwulan)", "%", "Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)"], ["50", "Internal Business Process (IBP)", "Persentase kebutuhan data/proses bisnis dan tindak lanjut integrasi sistem yang diselesaikan sesuai rencana", "100%", "%", "Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)"], ["51", "Internal Business Process (IBP)", "Persentase kunjungan dengan data RME valid yang terkirim ke SATUSEHAT ≤1×24 jam", "100% (transisi ≥95%)", "%", "Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)"], ["52", "Internal Business Process (IBP)", "Waktu penyediaan rekam medis untuk pelayanan: rawat jalan ≤10 menit, rawat inap ≤15 menit", "100% (SPM)", "%", "Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)"], ["53", "Internal Business Process (IBP)", "Persentase tindak lanjut mutu, risiko, dan akreditasi serta laporan indikator yang diselesaikan sesuai jadwal", "100%", "%", "Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)"], ["54", "Internal Business Process (IBP)", "Persentase elemen penilaian Bab MRMIK yang terpenuhi pada telusur/self-assessment", "100%", "%", "Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)"], ["55", "Internal Business Process (IBP)", "Persentase keluhan, rekomendasi komite, dan temuan audit yang ditindaklanjuti tepat waktu", "100% (Kontrak Kinerja)", "%", "Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)"], ["56", "Internal Business Process (IBP)", "Persentase tugas khusus dari Direktur yang diselesaikan sesuai tenggat", "100%", "%", "Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)"], ["57", "Internal Business Process (IBP)", "Persentase Ketepatan waktu perbaikan klaim", "3 x 24 jam kerja", "%", "Seksi Penjaminan Asuransi dan Hubungan Korporasi"], ["58", "Internal Business Process (IBP)", "Persentase Ketepatan Waktu Penyampaian LPJ Uang Persediaan", "100%", "%", "Seksi Akuntansi dan Pelaporan Keuangan"], ["59", "Internal Business Process (IBP)", "Persentase Ketepatan Waktu Pelaporan Pajak", "100%", "%", "Seksi Akuntansi dan Pelaporan Keuangan"], ["60", "Learning & Growth (LG)", "Ketepatan waktu penetapan program dan kalender pelatihan tahunan berbasis analisis kebutuhan pelatihan", "100% (usulan)", "%", "Manajer Unit Fungsional Pendidikan, Pelatihan dan Penelitian"], ["61", "Learning & Growth (LG)", "Persentase realisasi program pelatihan dan pengembangan profesional berkelanjutan terhadap kalender pelatihan", "≥ 90% (usulan)", "%", "Manajer Unit Fungsional Pendidikan, Pelatihan dan Penelitian"], ["62", "Learning & Growth (LG)", "Persentase pelatihan yang memenuhi standar penyelenggaraan pelatihan", "≥ 90% (usulan)", "%", "Manajer Unit Fungsional Pendidikan, Pelatihan dan Penelitian"], ["63", "Learning & Growth (LG)", "Status akreditasi rumah sakit sebagai institusi penyelenggara pelatihan bidang kesehatan", "Terakreditasi A / Paripurna", "%", "Manajer Unit Fungsional Pendidikan, Pelatihan dan Penelitian"], ["64", "Learning & Growth (LG)", "Persentase pegawai yang telah mengikuti pelatihan wajib sesuai standar akreditasi rumah sakit", "100% (usulan)", "%", "Manajer Unit Fungsional Pendidikan, Pelatihan dan Penelitian"], ["65", "Learning & Growth (LG)", "Persentase alumni pelatihan yang menerapkan hasil pelatihan di unit kerja (Kirkpatrick level 3)", "≥ 85%", "%", "Manajer Unit Fungsional Pendidikan, Pelatihan dan Penelitian"], ["66", "Learning & Growth (LG)", "Persentase unit kerja yang telah menyelesaikan analisis kebutuhan pelatihan (TNA)", "100% (usulan)", "%", "Seksi Pelatihan"], ["67", "Learning & Growth (LG)", "Ketepatan waktu penetapan program dan kalender pelatihan tahunan", "100% (usulan)", "%", "Seksi Pelatihan"], ["68", "Learning & Growth (LG)", "Persentase realisasi program pelatihan dan pengembangan kompetensi berkelanjutan terhadap kalender pelatihan", "≥ 90% (usulan)", "%", "Seksi Pelatihan"], ["69", "Learning & Growth (LG)", "Persentase pemenuhan standar akreditasi institusi penyelenggara pelatihan bidang kesehatan", "100% (usulan)", "%", "Seksi Pelatihan"], ["70", "Learning & Growth (LG)", "Persentase pelatihan yang diselenggarakan dengan status terakreditasi", "≥ 90% (usulan)", "%", "Seksi Pelatihan"], ["71", "Learning & Growth (LG)", "Jumlah usulan pendaftaran kekayaan intelektual atas kurikulum, modul, dan bahan ajar pelatihan", "Min. 1 usulan/tahun", "Jumlah", "Seksi Pelatihan"], ["72", "Learning & Growth (LG)", "Persentase pegawai yang telah mengikuti pelatihan wajib sesuai standar akreditasi rumah sakit", "100% (usulan)", "%", "Seksi Pelatihan"], ["73", "Learning & Growth (LG)", "Persentase alumni pelatihan yang kinerjanya dinilai memuaskan oleh atasan langsung atau rekan kerja setelah pelatihan", "≥ 85% (usulan)", "%", "Seksi Pelatihan"], ["74", "Learning & Growth (LG)", "Persentase program pengembangan kompetensi, pendidikan, penelitian, dan inovasi yang terlaksana sesuai rencana", "100%", "%", "Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)"], ["75", "Learning & Growth (LG)", "Persentase pegawai Instalasi RMIK (PMIK, koder, PAPP) yang mencapai ≥40 jam pelatihan dalam setahun", "≥60% (Kontrak Kinerja)", "%", "Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)"], ["76", "Learning & Growth (LG)", "Persentase koder yang lulus uji kompetensi koding iDRG (ICD-10-IM dan ICD-9-CM-IM)", "100% sebelum iDRG penuh", "%", "Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)"], ["77", "Learning & Growth (LG)", "Persentase staf baru/magang yang menyelesaikan orientasi dan pendampingan sesuai program", "100%", "%", "Instalasi Rekam Medis dan Informasi Kesehatan (RMIK)"]];
-
-let kpiToastTimer = null;
-function showKpiToast(message, isError) {
-  const el = document.getElementById('kpi-toast');
-  if (!el) return;
-  el.textContent = message;
-  el.classList.toggle('error', !!isError);
-  el.classList.add('show');
-  if (kpiToastTimer) clearTimeout(kpiToastTimer);
-  kpiToastTimer = setTimeout(function () {
-    el.classList.remove('show');
-  }, 3600);
-}
-
-function hasAppsScriptBackend() {
-  return typeof google !== 'undefined' && google.script && google.script.run;
-}
-
-function syncStructureCounts() {
-  const mapCount = {};
-  for (let i = 0; i < KPI_UNITS.length; i++) {
-    mapCount[KPI_UNITS[i].id] = KPI_UNITS[i].rows.length;
-  }
-  for (let g = 0; g < STRUCTURE_GROUPS.length; g++) {
-    const items = STRUCTURE_GROUPS[g].items;
-    for (let j = 0; j < items.length; j++) {
-      const uid = items[j].unitId;
-      if (uid && mapCount[uid] !== undefined) {
-        items[j].count = mapCount[uid];
-      }
-    }
-  }
-}
-
-function refreshAllKpiViews(activeTabId) {
-  syncStructureCounts();
-  renderStructure();
-  renderTargetKpiTable();
-  updateCountsAndCharts();
-  updateSearchStatusBanner();
-  const tabs = ['dewas', 'komite', 'sdm', 'yanmed', 'keperawatan', 'opkeu'];
-  if (activeTabId && tabs.indexOf(activeTabId) !== -1) {
-    renderUnitTab(activeTabId);
-  } else if (APP_STATE && tabs.indexOf(APP_STATE.activeTab) !== -1) {
-    renderUnitTab(APP_STATE.activeTab);
-  }
-  if (APP_STATE && APP_STATE.activeTab === 'search') {
-    renderGlobalSearchResults();
-  }
-}
-
-function renderTargetKpiTable() {
-  const mount = document.getElementById('target-kpi-table-mount');
-  if (!mount) return;
-  const sub = document.getElementById('target-kpi-subtitle');
-  if (sub) {
-    sub.textContent = TARGET_KPI_ROWS.length + ' KPI yang kolom targetnya terisi di Lampiran KPI House.';
-  }
-  let rowsHtml = '';
-  for (let i = 0; i < TARGET_KPI_ROWS.length; i++) {
-    const r = TARGET_KPI_ROWS[i];
-    rowsHtml += '<tr>' +
-      '<td>' + escHtml(r[0]) + '</td>' +
-      '<td>' + escHtml(r[1]) + '</td>' +
-      '<td>' + escHtml(r[2]) + '</td>' +
-      '<td>' + escHtml(r[3]) + '</td>' +
-      '<td>' + escHtml(r[4]) + '</td>' +
-      '<td>' + escHtml(r[5]) + '</td>' +
-      '<td><div class="row-actions">' +
-        '<button type="button" class="btn btn-outline btn-sm" onclick="openTargetEditorModal(' + i + ')">Edit</button>' +
-        '<button type="button" class="btn btn-danger-outline btn-sm" onclick="deleteTargetRow(' + i + ')">Hapus</button>' +
-      '</div></td>' +
-    '</tr>';
-  }
-  mount.innerHTML = '<table class="data-table" style="width:100%">' +
-    '<thead><tr><th>No</th><th>Perspektif</th><th>KPI</th><th>Target</th><th>Satuan</th><th>Jabatan / Unit</th><th>Aksi</th></tr></thead>' +
-    '<tbody>' + rowsHtml + '</tbody>' +
-  '</table>';
-}
-
-function findUnitById(unitId) {
-  for (let i = 0; i < KPI_UNITS.length; i++) {
-    if (KPI_UNITS[i].id === unitId) return KPI_UNITS[i];
-  }
-  return null;
-}
-
-function openKpiEditorModal(unitId, rowIndex) {
-  const unit = findUnitById(unitId);
-  if (!unit) return;
-  const isNew = rowIndex < 0 || rowIndex >= unit.rows.length;
-  const row = isNew
-    ? [String(unit.rows.length + 1), 'IBP', '', '', '', '', '%', 'Positif', '']
-    : unit.rows[rowIndex];
-
-  document.getElementById('kpi-modal-title').textContent = (isNew ? 'Tambah KPI — ' : 'Edit KPI — ') + unit.shortName;
-  document.getElementById('edit-unit-id').value = unitId;
-  document.getElementById('edit-row-index').value = String(isNew ? -1 : rowIndex);
-  document.getElementById('edit-no').value = row[0] || '';
-  document.getElementById('edit-bsc').value = row[1] || 'IBP';
-  document.getElementById('edit-fungsi').value = row[2] || '';
-  document.getElementById('edit-so').value = row[3] || '';
-  document.getElementById('edit-kpi').value = row[4] || '';
-  document.getElementById('edit-formulasi').value = row[5] || '';
-  document.getElementById('edit-unit-satuan').value = row[6] || '';
-  document.getElementById('edit-polaritas').value = row[7] || 'Positif';
-  document.getElementById('edit-sumber').value = row[8] || '';
-
-  document.getElementById('kpi-editor-modal').classList.add('open');
-}
-
-function closeKpiEditorModal() {
-  document.getElementById('kpi-editor-modal').classList.remove('open');
-}
-
-function submitKpiEditorForm(ev) {
-  ev.preventDefault();
-  const unitId = document.getElementById('edit-unit-id').value;
-  const rowIndex = parseInt(document.getElementById('edit-row-index').value, 10);
-  const unit = findUnitById(unitId);
-  if (!unit) return;
-
-  const updatedRow = [
-    document.getElementById('edit-no').value.trim(),
-    document.getElementById('edit-bsc').value,
-    document.getElementById('edit-fungsi').value.trim(),
-    document.getElementById('edit-so').value.trim(),
-    document.getElementById('edit-kpi').value.trim(),
-    document.getElementById('edit-formulasi').value.trim(),
-    document.getElementById('edit-unit-satuan').value.trim(),
-    document.getElementById('edit-polaritas').value,
-    document.getElementById('edit-sumber').value.trim()
-  ];
-
-  if (rowIndex >= 0 && rowIndex < unit.rows.length) {
-    unit.rows[rowIndex] = updatedRow;
-  } else {
-    unit.rows.push(updatedRow);
-  }
-
-  closeKpiEditorModal();
-  refreshAllKpiViews(unit.tab);
-  saveUnitToSheet(unitId);
-}
-
-function deleteKpiRow(unitId, rowIndex) {
-  const unit = findUnitById(unitId);
-  if (!unit || rowIndex < 0 || rowIndex >= unit.rows.length) return;
-  if (!confirm('Hapus KPI nomor ' + unit.rows[rowIndex][0] + ' pada unit ' + unit.shortName + '?')) return;
-  unit.rows.splice(rowIndex, 1);
-  refreshAllKpiViews(unit.tab);
-  saveUnitToSheet(unitId);
-}
-
-function saveUnitToSheet(unitId) {
-  const unit = findUnitById(unitId);
-  if (!unit) return;
-  if (!hasAppsScriptBackend()) {
-    showKpiToast('Perubahan tersimpan di browser (deploy ke Google Apps Script untuk simpan ke Spreadsheet).', false);
-    return;
-  }
-  showKpiToast('Menyimpan data ' + unit.shortName + ' ke Spreadsheet…', false);
-  google.script.run
-    .withSuccessHandler(function (res) {
-      if (res && res.ok) {
-        showKpiToast('Berhasil disimpan ke sheet "' + res.sheetName + '" (' + res.count + ' KPI).', false);
-      } else {
-        showKpiToast((res && res.message) || 'Gagal menyimpan data KPI.', true);
-      }
-    })
-    .withFailureHandler(function (err) {
-      showKpiToast('Error Spreadsheet: ' + (err && err.message ? err.message : err), true);
-    })
-    .saveUnitKpiData(unitId, unit.rows);
-}
-
-function openTargetEditorModal(rowIndex) {
-  const isNew = rowIndex < 0 || rowIndex >= TARGET_KPI_ROWS.length;
-  const row = isNew
-    ? [String(TARGET_KPI_ROWS.length + 1), 'Financial', '', '', '%', '']
-    : TARGET_KPI_ROWS[rowIndex];
-
-  document.getElementById('target-modal-title').textContent = isNew ? 'Tambah Target KPI' : 'Edit Target KPI #' + row[0];
-  document.getElementById('edit-target-index').value = String(isNew ? -1 : rowIndex);
-  document.getElementById('edit-target-no').value = row[0] || '';
-  document.getElementById('edit-target-perspektif').value = row[1] || 'Financial';
-  document.getElementById('edit-target-kpi').value = row[2] || '';
-  document.getElementById('edit-target-nilai').value = row[3] || '';
-  document.getElementById('edit-target-satuan').value = row[4] || '';
-  document.getElementById('edit-target-unit').value = row[5] || '';
-
-  document.getElementById('target-editor-modal').classList.add('open');
-}
-
-function closeTargetEditorModal() {
-  document.getElementById('target-editor-modal').classList.remove('open');
-}
-
-function submitTargetEditorForm(ev) {
-  ev.preventDefault();
-  const idx = parseInt(document.getElementById('edit-target-index').value, 10);
-  const updated = [
-    document.getElementById('edit-target-no').value.trim(),
-    document.getElementById('edit-target-perspektif').value,
-    document.getElementById('edit-target-kpi').value.trim(),
-    document.getElementById('edit-target-nilai').value.trim(),
-    document.getElementById('edit-target-satuan').value.trim(),
-    document.getElementById('edit-target-unit').value.trim()
-  ];
-  if (idx >= 0 && idx < TARGET_KPI_ROWS.length) {
-    TARGET_KPI_ROWS[idx] = updated;
-  } else {
-    TARGET_KPI_ROWS.push(updated);
-  }
-  closeTargetEditorModal();
-  renderTargetKpiTable();
-  saveCurrentTargetToSheet();
-}
-
-function deleteTargetRow(rowIndex) {
-  if (rowIndex < 0 || rowIndex >= TARGET_KPI_ROWS.length) return;
-  if (!confirm('Hapus Target KPI nomor ' + TARGET_KPI_ROWS[rowIndex][0] + '?')) return;
-  TARGET_KPI_ROWS.splice(rowIndex, 1);
-  renderTargetKpiTable();
-  saveCurrentTargetToSheet();
-}
-
-function saveCurrentTargetToSheet() {
-  if (!hasAppsScriptBackend()) {
-    showKpiToast('Perubahan Target KPI tersimpan di browser (deploy ke Apps Script untuk simpan ke Spreadsheet).', false);
-    return;
-  }
-  showKpiToast('Menyimpan Target KPI ke Spreadsheet…', false);
-  google.script.run
-    .withSuccessHandler(function (res) {
-      if (res && res.ok) {
-        showKpiToast('Target KPI berhasil disimpan ke sheet "' + res.sheetName + '" (' + res.count + ' baris).', false);
-      } else {
-        showKpiToast((res && res.message) || 'Gagal menyimpan Target KPI.', true);
-      }
-    })
-    .withFailureHandler(function (err) {
-      showKpiToast('Error Spreadsheet: ' + (err && err.message ? err.message : err), true);
-    })
-    .saveTargetKpiData(TARGET_KPI_ROWS);
-}
-
-function initAllSheetsOnSpreadsheet() {
-  if (!hasAppsScriptBackend()) {
-    showKpiToast('Jalankan aplikasi melalui Web App Google Apps Script untuk membuat seluruh sheet.', true);
-    return;
-  }
-  if (!confirm('Buat sheet untuk seluruh 71 unit (Direktorat, Subdirektorat, Komite, Instalasi, Seksi) dan Target KPI pada Spreadsheet? Sheet yang sudah berisi data tidak akan ditimpa.')) return;
-  const payload = {};
-  for (let i = 0; i < KPI_UNITS.length; i++) {
-    payload[KPI_UNITS[i].id] = KPI_UNITS[i].rows;
-  }
-  showKpiToast('Membuat seluruh sheet unit KPI di Spreadsheet… (mohon tunggu)', false);
-  google.script.run
-    .withSuccessHandler(function (res) {
-      if (res && res.ok) {
-        showKpiToast('Selesai: ' + res.created + ' sheet baru dibuat, ' + res.populated + ' diisi data, ' + res.skipped + ' sudah ada.', false);
-      } else {
-        showKpiToast((res && res.message) || 'Gagal membuat seluruh sheet.', true);
-      }
-    })
-    .withFailureHandler(function (err) {
-      showKpiToast('Error membuat sheet: ' + (err && err.message ? err.message : err), true);
-    })
-    .initializeAllKpiSheets(payload, TARGET_KPI_ROWS);
-}
-
-function loadKpiDataFromSpreadsheet() {
-  if (!hasAppsScriptBackend()) return;
-  google.script.run
-    .withSuccessHandler(function (res) {
-      if (!res || !res.ok) return;
-      let loadedUnits = 0;
-      if (res.units) {
-        for (let i = 0; i < KPI_UNITS.length; i++) {
-          const uid = KPI_UNITS[i].id;
-          if (Object.prototype.hasOwnProperty.call(res.units, uid)) {
-            KPI_UNITS[i].rows = res.units[uid];
-            loadedUnits++;
-          }
-        }
-      }
-      if (Array.isArray(res.targetRows)) {
-        TARGET_KPI_ROWS.length = 0;
-        for (let i = 0; i < res.targetRows.length; i++) {
-          TARGET_KPI_ROWS.push(res.targetRows[i]);
-        }
-      }
-      if (loadedUnits > 0 || Array.isArray(res.targetRows)) {
-        refreshAllKpiViews();
-        showKpiToast('Data KPI dimuat dari Spreadsheet (' + loadedUnits + ' sheet unit).', false);
-      }
-    })
-    .withFailureHandler(function (err) {
-      showKpiToast('Gagal memuat data dari Spreadsheet: ' + (err && err.message ? err.message : err), true);
-    })
-    .loadAllKpiData();
-}
-
 (function () {
   const head = document.querySelector('.hero-band');
   const setHead = () => document.documentElement.style.setProperty('--head-h', head.offsetHeight + 'px');
   setHead();
   window.addEventListener('resize', setHead);
   if (window.ResizeObserver) new ResizeObserver(setHead).observe(head);
-
   const KEY = 'kpiLogin';
   const form = document.getElementById('login-form');
   const lock = v => document.body.classList.toggle('locked', v);
-  try {
-    if (sessionStorage.getItem(KEY) === '1') {
-      lock(false);
-      loadKpiDataFromSpreadsheet();
-    }
-  } catch (e) {}
-
+  try { if (sessionStorage.getItem(KEY) === '1') lock(false); } catch (e) {}
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
     const u = document.getElementById('login-user').value.trim();
     const p = document.getElementById('login-pass');
-    const errEl = document.getElementById('login-error');
-    const submitBtn = form.querySelector('button[type="submit"]');
-
-    errEl.textContent = '';
-
-    if (!hasAppsScriptBackend()) {
-      errEl.textContent = 'Login memerlukan Web App Google Apps Script agar terhubung ke Sheet1 Spreadsheet.';
-      return;
+    if (u === 'rs-unhas' && p.value === 'kpi-unhas') {
+      try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+      form.reset();
+      document.getElementById('login-error').textContent = '';
+      lock(false);
+      window.scrollTo(0, 0);
+    } else {
+      document.getElementById('login-error').textContent = 'Username atau password salah.';
+      p.value = '';
+      p.focus();
     }
-
-    if (submitBtn) {
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Memeriksa…';
-    }
-
-    google.script.run
-      .withSuccessHandler(function (res) {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Masuk';
-        }
-        if (res && res.ok) {
-          try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
-          form.reset();
-          errEl.textContent = '';
-          lock(false);
-          window.scrollTo(0, 0);
-          loadKpiDataFromSpreadsheet();
-        } else {
-          errEl.textContent = (res && res.message) ? res.message : 'Username atau password salah.';
-          p.value = '';
-          p.focus();
-        }
-      })
-      .withFailureHandler(function (err) {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Masuk';
-        }
-        errEl.textContent = 'Gagal terhubung ke server: ' + (err && err.message ? err.message : err);
-      })
-      .verifyLogin(u, p.value);
   });
-
   document.getElementById('logout-btn').addEventListener('click', function () {
     try { sessionStorage.removeItem(KEY); } catch (e) {}
     lock(true);
